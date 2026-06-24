@@ -2,15 +2,16 @@
 #define STACK_H
 
 #include <linux/list.h>
+#include <linux/atomic.h>
 
-struct stack_entry {
+typedef struct {
     struct list_head list;
     int data; 
-};
+} hw_stack_entry_t;
 
-struct stack {
+typedef struct {
     struct list_head elements;
-    int size;
-};
+    atomic_t size;
+} hw_stack_t;
 
 #endif // STACK_H
