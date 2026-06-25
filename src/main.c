@@ -11,6 +11,8 @@ hw_stack_t *p_g_stack = NULL;
 
 static int __init kernel_stack_init(void) {
     pr_info("kernel_stack module init\n");
+
+    p_g_stack = kmalloc(sizeof(hw_stack_t), GFP_KERNEL);
     stack_init(p_g_stack);
     return 0;
 }
